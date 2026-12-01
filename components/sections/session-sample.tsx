@@ -1,10 +1,10 @@
 const timeline = [
-  { time: "14:00", title: "IN", note: "スタジオ入り。曲と声を一緒にチェック。" },
-  { time: "14:10", title: "FIRST REC", note: "まずは1曲通します。声出しをしながら、エンジニアが曲構成を把握します。" },
-  { time: "14:15", title: "REC & SELECT", note: "歌う。何テイクか重ねて、いい瞬間を残す。\n好きなテイク選びも、一緒に。" },
-  { time: "14:50", title: "MIX", note: "声を整えて、伴奏の中へ馴染ませる。" },
-  { time: "15:30", title: "VIDEO?", note: "撮りたければ、投稿用の動画も。" },
-  { time: "15:55", title: "DONE", note: "完成版をファイルで受け取り。" },
+  { time: "14:00", title: "IN", note: "スタジオに着いたら、曲と声を一緒に確認します。" },
+  { time: "14:10", title: "FIRST REC", note: "まずは1曲通して歌います。その間にエンジニアが曲の流れを確認します。" },
+  { time: "14:15", title: "REC & SELECT", note: "何度か歌って、よかったところを一緒に選びます。" },
+  { time: "14:50", title: "MIX", note: "歌声を整え、伴奏とバランスよく合わせます。" },
+  { time: "15:30", title: "VIDEO?", note: "希望があれば、投稿用の動画も撮れます。" },
+  { time: "15:55", title: "DONE", note: "完成した曲をファイルでお渡しします。" },
 ];
 
 export function SessionSample() {
@@ -24,7 +24,7 @@ export function SessionSample() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 -rotate-1 bg-secondary px-4 py-3 text-center font-heading text-xl font-black text-secondary-foreground md:text-3xl">歌っている時間を長くするのも、撮影を足すのも。その場で決めてOK。</p>
+        <p className="mt-8 -rotate-1 bg-secondary px-4 py-3 text-center font-heading text-xl font-black text-secondary-foreground md:text-3xl">もう少し歌いたい、動画も撮りたい。どちらも当日相談できます。</p>
       </div>
     </section>
   );
