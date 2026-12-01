@@ -4,7 +4,7 @@ const moments = [
   { icon: Mic2, word: "歌う", sub: "マイクの前へ", color: "bg-primary", rotate: "-rotate-2" },
   { icon: CircleStop, word: "録る", sub: "エンジニアと", color: "bg-surprise", rotate: "rotate-2" },
   { icon: SlidersHorizontal, word: "整う", sub: "声がクリアに", color: "bg-secondary", rotate: "-rotate-1" },
-  { icon: Headphones, word: "馴染む", sub: "曲の中へ", color: "bg-accent", rotate: "rotate-1" },
+  { icon: Headphones, word: "なじむ", sub: "伴奏と合わせる", color: "bg-accent", rotate: "rotate-1" },
   { icon: AudioLines, word: "完成", sub: "自分の一曲", color: "bg-primary", rotate: "-rotate-2" },
   { icon: Clapperboard, word: "撮れる", sub: "必要なら動画も", color: "bg-surprise", rotate: "rotate-2" },
 ];
@@ -18,7 +18,7 @@ export function WhatYouCanMake() {
             <p className="font-mono text-xs font-bold uppercase tracking-widest">01 / Feeling</p>
             <h2 id="feeling-heading" className="mt-3 font-heading text-4xl font-black leading-none tracking-tight text-balance md:text-7xl"><span className="block whitespace-nowrap md:inline">声が、</span><span className="block whitespace-nowrap md:inline">曲になっていく。</span></h2>
           </div>
-          <p className="max-w-xs text-base font-semibold leading-relaxed">むずかしい説明は抜き。こんな順番で、あなたの声が作品になります。</p>
+          <p className="max-w-xs text-base font-semibold leading-relaxed">歌った声を整えて、伴奏と合わせます。</p>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {moments.map((item, index) => (
