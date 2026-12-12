@@ -13,7 +13,8 @@ const siteUrl = "https://utattemita.united-studio.com/";
 const siteName = "Utattemita by UNITED STUDIO INC";
 const pageName = "歌ってみた録音スタジオ 東京・板橋｜Utattemita by UNITED STUDIO";
 const description = "東京・板橋の歌ってみた録音スタジオ。エンジニア付きで、ボーカル録音からミックス・マスタリング、動画収録まで一緒に進めます。初めてのうたみた制作も、2時間のセッションで当日完成を目指せます。料金と空き状況は予約ページで確認できます。好きな曲と伴奏音源があればご相談いただけます。";
-const organizationId = `${siteUrl}#organization`;
+const organizationId = "https://united-studio.com/#organization";
+const studioId = "https://rec.united-studio.com/#localbusiness";
 const websiteId = `${siteUrl}#website`;
 const webpageId = `${siteUrl}#webpage`;
 const serviceId = `${siteUrl}#service`;
@@ -26,12 +27,7 @@ const structuredData = [
     name: siteName,
     url: siteUrl,
     description,
-    publisher: {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: "UNITED STUDIO INC",
-      url: "https://united-studio.com",
-    },
+    publisher: { "@id": organizationId },
   },
   {
     "@context": "https://schema.org",
@@ -40,17 +36,8 @@ const structuredData = [
     name: pageName,
     url: siteUrl,
     description,
-    isPartOf: {
-      "@type": "WebSite",
-      "@id": websiteId,
-      name: siteName,
-      url: siteUrl,
-    },
-    about: {
-      "@type": "Service",
-      "@id": serviceId,
-      name: "歌ってみた録音・うたみた制作",
-    },
+    isPartOf: { "@id": websiteId },
+    mainEntity: { "@id": serviceId },
   },
   {
     "@context": "https://schema.org",
@@ -59,20 +46,10 @@ const structuredData = [
     name: "歌ってみた録音・うたみた制作",
     serviceType: "Vocal recording, mixing, mastering and video recording for cover songs",
     url: siteUrl,
-    provider: {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: "UNITED STUDIO INC",
-      url: "https://united-studio.com",
-    },
+    provider: { "@id": studioId },
     areaServed: {
       "@type": "Place",
       name: "Tokyo, Japan",
-    },
-    offers: {
-      "@type": "Offer",
-      url: "https://reserve.united-studio.com",
-      availability: "https://schema.org/InStock",
     },
   },
 ];
