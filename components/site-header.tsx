@@ -12,7 +12,17 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-foreground bg-background">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:px-8">
-        <Link href="/" className="flex items-baseline gap-2 focus-visible:outline-4 focus-visible:outline-offset-4" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          className="flex items-baseline gap-2 focus-visible:outline-4 focus-visible:outline-offset-4"
+          onNavigate={(event) => {
+            setOpen(false);
+            if (window.location.pathname !== "/") return;
+
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }}
+        >
           <span className="font-heading text-xl font-black tracking-[-0.05em]">UTATTEMITA</span><span className="hidden font-mono text-[10px] font-bold sm:inline">by UNITED STUDIO INC</span>
         </Link>
         <nav aria-label="メイン" className="hidden items-center gap-5 md:flex">
