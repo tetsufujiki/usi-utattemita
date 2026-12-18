@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 const links = [
   { href: "https://rec.united-studio.com", label: "REC", note: "料金・対応範囲" },
   { href: "https://studio.united-studio.com", label: "STUDIO", note: "設備・スタジオ" },
+  { href: "https://reserve.united-studio.com/cancellation-policy", label: "POLICY", note: "変更・キャンセル" },
   { href: "https://reserve.united-studio.com", label: "RESERVE", note: "空き状況・予約" },
   { href: "https://united-studio.com", label: "UNITED STUDIO", note: "公式サイト" },
 ];
