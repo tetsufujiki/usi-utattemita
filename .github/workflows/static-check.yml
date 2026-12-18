@@ -1,0 +1,43 @@
+name: Static delivery checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths-ignore:
+      - "docs/infra/**"
+      - "USDL.md"
+      - "AGENTS.md"
+permissions:
+  contents: read
+concurrency:
+  group: uta-static-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [quality, validation, production]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24.16.0"
+      - run: npm install --global pnpm@11.20.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - if: matrix.task == 'quality'
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test:tracking
+      - if: matrix.task != 'quality'
+        env:
+          USI_STAGE: ${{ matrix.task }}
+        run: |
+          pnpm build:static
+          node tests/export.mjs

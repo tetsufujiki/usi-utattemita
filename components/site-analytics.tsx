@@ -3,12 +3,14 @@ import Script from "next/script"
 // One existing GA4 stream follows the journey across the USI websites.
 // Host gating keeps preview deployments out of production analytics.
 export function SiteAnalytics() {
-  if (process.env.NODE_ENV !== "production") return null
+  if (process.env.NODE_ENV !== "production" || process.env.USI_STAGE !== "production") return null
 
   return (
     <Script id="usi-ga4" strategy="afterInteractive">
       {`(function(){
         if (!window.__usiAnalyticsAllowed || !window.__usiAnalyticsAllowed()) return;
+        if (window.__usiUtaGaLoaded) return;
+        window.__usiUtaGaLoaded = true;
         window.dataLayer = window.dataLayer || [];
         function gtag(){window.dataLayer.push(arguments);}
         gtag('js', new Date());
