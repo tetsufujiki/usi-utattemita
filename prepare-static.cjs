@@ -17,6 +17,9 @@
     if ((await src.metadata()).width < +width) throw Error("Reduce widths: "+file);
     await src.rotate().resize({width:+width,withoutEnlargement:true}).webp({quality:75}).toFile("out/"+path);
   }
+  if (process.env.USI_STAGE === "production") {
+    await fs.copyFile("delivery/headers.txt", "out/_headers");
+  }
   const hashes = {};
   for (const f of await files()) {
     if (!(await fs.stat("out/"+f)).isFile()) continue;

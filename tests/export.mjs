@@ -4,6 +4,10 @@ import { createHash } from "node:crypto";
 const {stage, hashes} = JSON.parse(readFileSync("release-manifest.json","utf8"));
 assert.ok(["validation","production","preview","local"].includes(stage));
 assert.equal(stage, process.env.USI_STAGE);
+if (stage === "production") {
+  assert.ok(hashes._headers);
+  assert.ok(readFileSync("out/_headers","utf8").includes("X-USI-Delivery: uta-static-v1"));
+}
 const files = readdirSync("out",{recursive:true,withFileTypes:true});
 const paths = files.filter(f=>f.isFile()).map(f=>f.parentPath.slice(4)+"/"+f.name).map(s=>s.replace(/^\//,""));
 assert.deepEqual(paths.sort(),Object.keys(hashes).sort());

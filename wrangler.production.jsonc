@@ -1,0 +1,29 @@
+{
+  "name": "usi-utattemita-static",
+  "main": "delivery/production.mjs",
+  "build": {"command": "USI_STAGE=production node tests/export.mjs"},
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "pattern": "utattemita.united-studio.com/*",
+      "zone_name": "united-studio.com"
+    }
+  ],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/index.html",
+      "/index",
+      "/404",
+      "/404.html",
+      "/_not-found.html"
+    ],
+    "not_found_handling": "404-page"
+  }
+}
