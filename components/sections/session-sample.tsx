@@ -4,7 +4,7 @@ const timeline = [
   { time: "14:15", title: "REC & SELECT", note: "何度か歌って、よかったところを一緒に選びます。" },
   { time: "14:50", title: "MIX", note: "歌声を整え、伴奏とバランスよく合わせます。" },
   { time: "15:30", title: "VIDEO?", note: "希望があれば、投稿用の動画も撮れます。" },
-  { time: "15:55", title: "DONE", note: "完成した曲をファイルでお渡しします。" },
+  { time: "15:55", title: "DONE", note: <>完成した音源や動画は<a href="https://reserve.united-studio.com/account/files" className="font-semibold underline underline-offset-4">マイページ</a>で受け取れます。スマホやパソコンに保存しましょう。</> },
 ];
 
 export function SessionSample() {
