@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { CalendarDays, Menu, X } from "lucide-react";
 
 const navItems = [{ href: "#feeling", label: "体験" }, { href: "#session", label: "2時間の流れ" }, { href: "#included", label: "料金" }, { href: "#faq", label: "FAQ" }];
@@ -12,19 +11,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-foreground bg-background">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:px-8">
-        <Link
-          href="/"
+        <a
+          href="#top"
+          aria-label="UTATTEMITA トップに戻る"
           className="flex items-baseline gap-2 focus-visible:outline-4 focus-visible:outline-offset-4"
-          onNavigate={(event) => {
-            setOpen(false);
-            if (window.location.pathname !== "/") return;
-
-            event.preventDefault();
-            window.scrollTo({ top: 0, behavior: "instant" });
-          }}
+          onClick={() => setOpen(false)}
         >
           <span className="font-heading text-[1.625rem] leading-none font-black tracking-[-0.07em] lg:text-3xl">UTATTEMITA</span><span className="hidden font-mono text-[10px] font-bold sm:inline">by UNITED STUDIO INC</span>
-        </Link>
+        </a>
         <nav aria-label="メイン" className="hidden items-center gap-5 md:flex lg:gap-7">
           {navItems.map((item) => <a key={item.href} href={item.href} className="py-3 text-sm font-bold decoration-2 underline-offset-4 hover:underline focus-visible:outline-4 focus-visible:outline-offset-4">{item.label}</a>)}
           <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="press-key bg-surprise px-4 py-2 text-sm font-black [--depth:3px]">
