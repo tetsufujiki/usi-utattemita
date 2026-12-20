@@ -1,0 +1,209 @@
+.song {
+  display: inline-block;
+  font-size: 25.5vw;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--surprise);
+  -webkit-text-stroke: .055em var(--foreground);
+  paint-order: stroke fill;
+  text-shadow: .028em .045em var(--foreground);
+  rotate: -2deg;
+  margin-right: .035em;
+}
+
+@media (width >= 64rem) {
+  .song { font-size: min(14.8vw, 12rem); }
+}
+
+.sleeve {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 75%;
+  aspect-ratio: 1;
+  /* Keep the lower part of the vinyl behind the tilted card. */
+  clip-path: inset(-14% -1% 34%);
+}
+
+.record {
+  --record-label: var(--primary) url("./hero-label.svg") center / contain no-repeat;
+  --mark-invert: 0;
+  --mark-blend: screen;
+  --mark-width: 41%;
+  width: 100%;
+}
+
+.sticker {
+  position: absolute;
+  left: 54%;
+  bottom: 0;
+  translate: -50% 54%;
+  rotate: -12deg;
+  display: grid;
+  place-content: center;
+  width: 8.7em;
+  aspect-ratio: 160 / 116;
+  background: url("./mix-sticker.svg") center / contain no-repeat;
+  color: var(--accent-foreground);
+  font-size: clamp(.875rem, 3.75vw, 1.15rem);
+  font-weight: 900;
+  line-height: 1.06;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (width < 24rem) {
+  .sticker { translate: -50% 73%; }
+}
+
+.sticker b {
+  font-size: 1.66em;
+  letter-spacing: -.06em;
+  font-weight: inherit;
+}
+
+.sticker span {
+  font-size: .88em;
+}
+
+.toggle, .replay {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    .stage[data-phase="waiting"] .record,
+    .stage[data-phase="waiting"] .spark { visibility: hidden; }
+  }
+
+  .stage:not([data-phase="waiting"]) .toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -10px -8px -10px 0;
+    cursor: pointer;
+  }
+
+  .replay {
+    display: block;
+    position: absolute;
+    inset: 0 0 50%;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .replay[aria-disabled="true"] { pointer-events: none; }
+  .replay[aria-disabled="false"] { cursor: pointer; }
+  .replay:focus-visible { outline: 4px solid var(--surprise); outline-offset: -7px; }
+  .toggle:focus-visible { outline: 2px solid currentColor; }
+  .toggle:hover { color: var(--primary); }
+
+  .stage[data-phase="intro"] { --beat: 850ms; }
+  .stage[data-phase="replay"] { --beat: 240ms; }
+  .stage[data-phase="cta"] { --beat: 0ms; }
+
+  /* The single color hit ends together with the pop, leaving just the loops. */
+  .stage[data-hit="true"] {
+    animation: color-hit 750ms var(--beat);
+  }
+
+  .stage:not([data-phase="waiting"]) .record {
+    animation: groove 10s linear infinite;
+  }
+
+  .stage[data-phase="stowed"] [data-artwork] { --tuck: 1; }
+
+  .stage[data-hit="false"] .record,
+  .stage[data-hit="false"] .replay {
+    translate: 0 calc(69% * var(--tuck, 0));
+    transition: translate 120ms ease-out;
+  }
+
+  .stage[data-hit="false"] .spark {
+    opacity: calc(1 - var(--tuck, 0));
+    transition: opacity 120ms ease-out;
+  }
+
+  .stage[data-hit="true"] .record {
+    animation: groove 10s linear infinite, pop-out 750ms var(--beat) backwards,
+      launch 750ms var(--beat) backwards;
+  }
+
+  .stage[data-hit="true"] .spark {
+    animation: sparkle 560ms var(--beat) backwards;
+  }
+
+  .stage[data-hit="true"] .waveform {
+    animation: accent 750ms var(--beat);
+  }
+
+  .stage:not([data-phase="waiting"]) .waveform rect {
+    transform-origin: center;
+    animation: level 2.7s ease-in-out infinite;
+  }
+
+  .stage[data-phase="groove"] .spark {
+    animation: glint 7s ease-in-out infinite;
+  }
+
+  .stage:not([data-phase="waiting"]) .lamp {
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  .stage[data-still="true"], .stage[data-still="true"] * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes color-hit {
+  0%, 100% { background-color: var(--secondary); }
+  12%, 30% { background-color: var(--surprise); }
+}
+
+@keyframes pop-out {
+  0% { translate: 0 69%; }
+  44% { translate: 0 -8%; }
+  72% { translate: 0 2%; }
+  100% { translate: 0 0; }
+}
+
+/* Layer the launch spin on top of the steady groove rotation. */
+@keyframes launch {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(0); }
+}
+
+@keyframes groove {
+  to { rotate: 1turn; }
+}
+
+@keyframes sparkle {
+  0%, 22% { scale: 0; }
+  64% { scale: 1.25; }
+  100% { scale: 1; }
+}
+
+@keyframes glint {
+  0%, 86%, 100% { scale: 1; transform: rotate(0deg); }
+  92% { scale: 1.14; transform: rotate(12deg); }
+}
+
+@keyframes breathe {
+  50% { opacity: 0.35; }
+}
+
+@keyframes accent {
+  0%, 100% { scale: 1; }
+  24% { scale: 1 1.18; }
+}
+
+@keyframes level {
+  0%, 100% { transform: scaleY(1); }
+  12% { transform: scaleY(0.67); }
+  21% { transform: scaleY(0.91); }
+  36% { transform: scaleY(0.54); }
+  46% { transform: scaleY(1.06); }
+  58% { transform: scaleY(0.72); }
+  76% { transform: scaleY(0.96); }
+  89% { transform: scaleY(0.8); }
+}

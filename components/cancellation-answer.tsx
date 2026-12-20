@@ -12,6 +12,6 @@ export function CancellationAnswer() {
       </tbody>
     </table>
     <p style={{fontSize:"0.9375rem",lineHeight:1.8,textWrap:"pretty"}}>前日・当日のキャンセルにより、次回のご予約から事前のお支払いをお願いする場合があります。</p>
-    <a href="https://reserve.united-studio.com/cancellation-policy" style={{display:"inline-block",paddingBlock:"14px 4px",fontWeight:600,textDecoration:"underline",textUnderlineOffset:"4px"}}>キャンセルポリシーを見る →</a>
+    <a href="https://reserve.united-studio.com/cancellation-policy" style={{display:"inline-block",paddingBlock:"14px 4px",fontWeight:600,textDecoration:"underline",textUnderlineOffset:"4px"}}>キャンセルポリシーを見る</a>
   </div>
 }

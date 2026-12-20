@@ -8,6 +8,14 @@
 - --background #FFFFFF、--foreground #111118、--primary #FF3D8D、--accent #FF6B22。Geistの見出しとNoto Sans JP本文。components/sections/hero.tsx はmax-w-7xl、px-4→md:px-8、最初の行はclamp(2.75rem,13vw,10.5rem)、font-black、行高0.88。傾いた太枠ラベルと余白で軽さを出す。
 - components/sections/ のsession-sample.tsx、first-session.tsx、final-cta.tsxを通して音源から行動へ。360以下の見出し切れ、折返しからlgの4列、動き低減時の試聴操作を確認。components/site-header.tsxのトップ復帰（3168e8c）とsite-footer.tsxの回遊を維持。
 
+## 公開待ち（現行基準には未反映）
+
+2026-12-20 JST｜レコードのUSIロゴ。マイクの絵が隠れて判別しにくいため、本体サイトと同じ `app/icon.png` を上下の盤面に使用。HEROはピンク地の中央に白いロゴを置き、盤と一緒に10秒で1回転。波形カードでロゴの一部が隠れる構図を保つ。最後は小さくても読めるようライム地に黒、盤と一緒に回転し句点で正立。動き低減時は静止。実装は `components/sections/vinyl-record.tsx` と同名のCSS、`hero.module.css`、`final-cta.module.css`。ローカルでPC・スマホの表示、停止・再生、着地を確認。実装SHA・本番確認日は未確定。
+
+2026-12-20 JST｜HEROのレーベル印刷を採用。回転中もレコードらしさが伝わるよう、ピンク地に同心円と「SIDE A」「45 RPM」を入れ、外周に「UNITED STUDIO INC」「UTATTEMITA」を向かい合わせに配置。印刷は `components/sections/hero-label.svg` をHEROにのみ適用し、句点の小さな盤はライム地に黒のUSIのみ。PC・スマホで回転、停止、再生を確認。実装SHA・本番確認日は未確定。
+
+2026-12-20 JST｜初めての録音を身近にするポスター構成を採用。HEROの一曲、波形とUSI盤、再演と停止、番号と英字主体の見出し、03の不要品と持ち物、04の2料金と初回割引、写真、FAQ、白波形と句点の着地を一連に。操作は丸いボタン、ラベルは角形。白帯と黒いクレジット、OGPにも同じブランドを展開。動き低減・320〜2560px確認。本番記録待ち。
+
 ## 変更履歴
 2026-12-18 JST｜[基準実装 45d5480](https://github.com/tetsufujiki/usi-utattemita/tree/45d548058e51158277645abeeb886db209074bbe)。GitHub Production 8655871038 success、[公開トップ](https://utattemita.united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 

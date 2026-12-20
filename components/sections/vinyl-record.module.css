@@ -1,0 +1,30 @@
+.disc {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, transparent 93%, var(--foreground) 94%),
+    repeating-radial-gradient(circle closest-side, transparent 0 6.2%, #ffffff30 6.2% 7.9%),
+    conic-gradient(from 45deg, var(--foreground), #505062 15%, var(--foreground) 25% 50%, #505062 65%, var(--foreground) 75%);
+}
+
+.label {
+  display: grid;
+  place-items: center;
+  width: 52%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  background: var(--record-label, var(--surprise));
+  border-radius: 50%;
+}
+
+/* Separate the white USI artwork from the blue square of the site icon. */
+.label::after {
+  content: "";
+  width: var(--mark-width, 63%);
+  aspect-ratio: 1;
+  background: url("/icon.png") center / contain no-repeat;
+  filter: grayscale(1) brightness(.67) contrast(3) invert(var(--mark-invert, 1));
+  mix-blend-mode: var(--mark-blend, multiply);
+}
