@@ -67,11 +67,52 @@
   }
 }
 
+@layer components {
+  .press-key {
+    --depth: 4px;
+    --base: var(--foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    border: 2px solid var(--foreground);
+    border-radius: 999px;
+    box-shadow: 0 var(--depth) 0 var(--base);
+    cursor: pointer;
+    transition: translate 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  .press-key:focus-visible {
+    outline: 3px solid var(--base);
+    outline-offset: 6px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .press-key:hover {
+      translate: 0 -2px;
+      box-shadow: 0 calc(var(--depth) + 2px) 0 var(--base);
+    }
+  }
+
+  .press-key:active {
+    translate: 0 var(--depth);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press-key:active { translate: none; }
+  }
+}
+
 @layer utilities {
   .font-heading { font-family: var(--font-heading); }
   .pop-shadow { box-shadow: 6px 6px 0 var(--foreground); }
   .pop-shadow-sm { box-shadow: 3px 3px 0 var(--foreground); }
-  .text-stroke { -webkit-text-stroke: 2px var(--foreground); color: var(--background); }
+  .text-stroke {
+    -webkit-text-stroke: clamp(2px, 0.04em, 3.5px) var(--foreground);
+    paint-order: stroke fill;
+    color: var(--background);
+  }
   .wave-grid {
     background-image: linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px);
     background-size: 30px 30px;

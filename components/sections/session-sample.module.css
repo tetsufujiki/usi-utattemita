@@ -1,0 +1,114 @@
+.timeline {
+  --clock: 29%;
+  --track: clamp(2rem, 8vw, 3.5rem);
+  position: relative;
+  container-type: inline-size;
+}
+
+.cue {
+  display: grid;
+  grid-template-columns: var(--clock) var(--track) minmax(0, 1fr);
+  grid-template-areas:
+    "time . title"
+    "id   . note";
+  align-items: baseline;
+  row-gap: .5rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid #ffffff30;
+}
+
+.cue:last-child {
+  border-bottom: 1px solid #ffffff30;
+}
+
+.cue time {
+  grid-area: time;
+  color: var(--primary);
+  font-size: 9cqi;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+
+.cue span {
+  grid-area: id;
+  color: var(--secondary);
+}
+
+.cue h3 {
+  grid-area: title;
+  font-size: 7.9cqi;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  word-spacing: .04em;
+  line-height: 1;
+  transform: skewX(-9deg);
+  transform-origin: left bottom;
+}
+
+.cue p {
+  grid-area: note;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.ruler {
+  position: absolute;
+  inset-block: 0;
+  left: var(--clock);
+  width: var(--track);
+  container-type: size;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    linear-gradient(#ffffff55, #ffffff55) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(#ffffff88 0 1px, transparent 1px 40px) 0 0 / 55% 100% no-repeat,
+    repeating-linear-gradient(#ffffff45 0 1px, transparent 1px 8px) 0 0 / 26% 100% no-repeat;
+}
+
+@media (width >= 48rem) {
+  .timeline {
+    --clock: 22%;
+    --track: 5%;
+  }
+
+  .cue {
+    grid-template-areas: "time . id title note";
+    grid-template-columns: var(--clock) var(--track) 4% 35% minmax(0, 1fr);
+    align-items: center;
+    padding-block: clamp(1rem, 1.55cqi, 1.5rem);
+  }
+
+  .cue time { font-size: 6.4cqi; }
+  .cue h3 { font-size: 4.25cqi; }
+}
+
+/* The ruler clips the played portion when the head reaches either end. */
+@media (prefers-reduced-motion: no-preference) {
+  .playhead {
+    display: block;
+    position: sticky;
+    top: 46vh;
+    height: 14px;
+    color: var(--secondary);
+  }
+
+  .playhead::before,
+  .playhead::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .playhead::before {
+    bottom: 50%;
+    width: 2px;
+    height: 100cqh;
+  }
+
+  .playhead::after {
+    inset: 0;
+    clip-path: polygon(0 0, 32% 0, 43% 41%, 88% 41%, 88% 59%, 43% 59%, 32% 100%, 0 100%);
+  }
+}

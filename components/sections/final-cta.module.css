@@ -1,0 +1,90 @@
+.voice {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.voice svg {
+  position: absolute;
+  top: -12%;
+  width: 55vw;
+  height: 120%;
+  color: var(--background);
+  pointer-events: none;
+}
+
+.voice svg:first-child { right: 108%; }
+.voice svg:last-child { left: 100%; scale: -1 1; }
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.stop {
+  display: inline-block;
+  position: relative;
+  color: transparent;
+  width: .88em;
+}
+
+.record {
+  pointer-events: none;
+  position: absolute;
+  left: .045em;
+  bottom: 0;
+  z-index: 1;
+  width: .81em;
+}
+
+@media (forced-colors: active) {
+  .record { display: none; }
+  .stop { color: CanvasText; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stop[data-phase="waiting"] .record {
+    visibility: hidden;
+  }
+
+  .stop[data-phase="drop"] .record {
+    --hit-x: clamp(20%, 50vw - 3.4em, 90%);
+    animation: drop 1.4s linear 240ms backwards;
+  }
+}
+
+@keyframes drop {
+  from {
+    translate: calc(var(--hit-x) + 175%) calc(-4em - 15rem);
+    rotate: 260deg;
+    scale: 4;
+    animation-timing-function: cubic-bezier(.32, .09, .68, .47);
+  }
+  /* A 4x disc extends 1.5 diameters below the resting bottom edge. */
+  46% {
+    translate: var(--hit-x) calc(var(--floor) - 150%);
+    rotate: 90deg;
+  }
+  51% {
+    translate: calc(var(--hit-x) - 10%) calc(var(--floor) - 196%);
+    rotate: 79deg;
+    animation-timing-function: ease-out;
+  }
+  77% {
+    translate: -8% -65%;
+    rotate: -10deg;
+    animation-timing-function: ease-in;
+  }
+  /* Keep the rebound full-size, then snap into the full stop in 112ms. */
+  85% {
+    scale: 4;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  93% {
+    translate: 0 3%;
+    rotate: 3deg;
+    scale: 1.03 .96;
+  }
+  to { translate: 0 0; rotate: 0deg; scale: 1; }
+}

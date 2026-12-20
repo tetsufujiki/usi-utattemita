@@ -1,41 +1,48 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { TrackHeading } from "./track-heading";
+import { CalendarDays, Sparkle } from "lucide-react";
 
-const facts = ["2時間から", "エンジニア付き", "録音・ミックス・マスタリング", "当日完成", "空きを見てから決められる"];
+const rates = [
+  { day: "平日", price: "14,000" },
+  { day: "土日祝", price: "18,000" },
+];
 const RESERVE_URL = "https://reserve.united-studio.com";
 
 export function Included() {
   return (
-    <section id="included" aria-labelledby="included-heading" className="border-b-2 border-foreground bg-background px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto w-full max-w-5xl">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest">04 / Price &amp; flow</p>
-        <div className="mt-4 border-2 border-foreground bg-muted p-5 md:p-10">
-          <div className="grid gap-9 lg:grid-cols-2 lg:items-center">
-            <div>
-              <h2 id="included-heading" className="font-heading text-4xl font-black leading-tight tracking-tight text-balance md:text-6xl">決める前に、<br />ちゃんと見られる。</h2>
-              <ul className="mt-7 grid gap-3">
-                {facts.map((fact) => <li key={fact} className="flex items-center gap-3 font-bold"><span className="flex size-6 items-center justify-center bg-secondary"><Check className="size-4" /></span>{fact}</li>)}
-              </ul>
-            </div>
-            <div className="border-2 border-foreground bg-background p-5 pop-shadow md:p-7">
-              <p className="font-heading text-2xl font-black">2時間の料金</p>
-              <dl className="mt-5 grid gap-2 border-y-2 border-foreground py-4 text-sm font-bold sm:text-base">
-                <div className="flex items-baseline justify-between gap-3">
-                  <dt>平日 2時間</dt>
-                  <dd className="font-heading text-xl font-black">14,000円</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-3">
-                  <dt>土日祝 2時間</dt>
-                  <dd className="font-heading text-xl font-black">18,000円</dd>
-                </div>
-              </dl>
-              <p className="mt-3 inline-block -rotate-1 bg-surprise px-3 py-1 font-heading text-sm font-black">初回は2,000円OFF</p>
-              <p className="mt-3 text-sm font-medium leading-relaxed text-muted-foreground">空き状況を見るだけでも大丈夫です。</p>
-              <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-between gap-3 border-2 border-foreground bg-primary px-5 py-4 font-heading text-lg font-black transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-4">
-                空き状況・料金を見る<ArrowUpRight className="size-6" />
-              </a>
-              <p className="mt-3 text-center text-xs font-medium text-muted-foreground">予約ページが開きます</p>
-            </div>
-          </div>
+    <section id="included" aria-labelledby="included-heading" className="overflow-clip border-b border-foreground/20 bg-background px-4 py-16 md:px-8 md:py-24">
+      <div className="mx-auto w-full max-w-7xl">
+        <TrackHeading
+          id="included-heading"
+          variant="price"
+          number="04"
+          title="Price & flow"
+          subtitle="決める前に、ちゃんと見られる。"
+        />
+        <div className="@container mx-auto mt-10 max-w-5xl text-center md:mt-16">
+          <dl className="grid grid-cols-2 divide-x-2 divide-foreground font-heading font-black">
+            {rates.map(({ day, price }) => (
+              <div key={day}>
+                <dt className="text-[clamp(1rem,3.2cqi,2rem)]">{day} <span className="text-[.82em]">2時間</span></dt>
+                <dd className="mt-2 text-[12cqi] leading-none tracking-[-0.065em] tabular-nums">
+                  {price}<span className="ml-[.1em] text-[.42em]">円</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-7 flex -rotate-1 items-center justify-center gap-[4cqi] bg-surprise py-[2cqi] font-heading text-[5.2cqi] leading-none font-black tracking-tight sm:mt-10">
+            <Sparkle className="size-[.85em] fill-current" aria-hidden="true" />
+            <span>初回は<strong className="mx-[.06em] text-[1.65em] tracking-[-0.055em]">2,000</strong>円OFF</span>
+            <Sparkle className="size-[.85em] fill-current" aria-hidden="true" />
+          </p>
+          <p className="mt-6 text-sm font-bold sm:mt-9 sm:text-lg">
+            <span className="block sm:inline">エンジニア付き</span>
+            <span className="sm:ml-4 sm:border-l-2 sm:border-foreground sm:pl-4">録音・ミックス・マスタリング込み</span>
+          </p>
+          <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="press-key mx-auto mt-6 max-w-sm bg-primary px-2 py-4 font-heading text-base font-black sm:text-lg">
+            <CalendarDays className="size-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+            空き状況・料金を見る
+          </a>
+          <p className="mt-4 text-sm font-medium text-muted-foreground">空き状況を見るだけでも大丈夫です。</p>
         </div>
       </div>
     </section>
