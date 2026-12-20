@@ -27,7 +27,9 @@
 
 .record {
   --record-label: var(--primary) url("./hero-label.svg") center / contain no-repeat;
-  --mark-invert: 0;
+  --mark-image: url("/icon.png");
+  --mark-transform: none;
+  --mark-filter: grayscale(1) brightness(.67) contrast(3);
   --mark-blend: screen;
   --mark-width: 41%;
   width: 100%;

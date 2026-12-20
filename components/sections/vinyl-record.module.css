@@ -14,17 +14,20 @@
   place-items: center;
   width: 52%;
   aspect-ratio: 1;
+  position: relative;
   isolation: isolate;
   background: var(--record-label, var(--surprise));
   border-radius: 50%;
 }
 
-/* Separate the white USI artwork from the blue square of the site icon. */
+/* Draw the small closing mark at 4x for the bounce, then downsample. */
 .label::after {
   content: "";
-  width: var(--mark-width, 63%);
+  position: absolute;
+  width: var(--mark-width, 224%);
   aspect-ratio: 1;
-  background: url("/icon.png") center / contain no-repeat;
-  filter: grayscale(1) brightness(.67) contrast(3) invert(var(--mark-invert, 1));
-  mix-blend-mode: var(--mark-blend, multiply);
+  background: var(--mark-image, url("./usi-mark.svg")) center / contain no-repeat;
+  transform: var(--mark-transform, scale(.25));
+  filter: var(--mark-filter, blur(.75px));
+  mix-blend-mode: var(--mark-blend, normal);
 }
