@@ -18,6 +18,8 @@
 
 2026-12-20 JST｜初めての録音を身近にするポスター構成を採用。HEROの一曲、波形とUSI盤、再演と停止、番号と英字主体の見出し、03の不要品と持ち物、04の2料金と初回割引、写真、FAQ、白波形と句点の着地を一連に。操作は丸いボタン、ラベルは角形。白帯と黒いクレジット、OGPにも同じブランドを展開。動き低減・320〜2560px確認。
 
+2026-12-20 JST｜上記のうち下の句点の黒ロゴのみ更新。小さな曲線の段差を抑えるため支給AIの輪郭を components/sections/usi-mark.svg に抽出、4倍描画して縮小。上の白いロゴは従来通り。実装 cfdc8ed2dde8e91b07322a5a157b31d15b4044e9、Cloudflare 75ab06f3-34f8-430c-8103-e80de438987b。本番HTML・CSS・SVG一致、1440/390/320pxの着地・再演と動き低減を確認。
+
 ## 変更履歴
 2026-12-18 JST｜[基準実装 45d5480](https://github.com/tetsufujiki/usi-utattemita/tree/45d548058e51158277645abeeb886db209074bbe)。GitHub Production 8655871038 success、[公開トップ](https://utattemita.united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 
