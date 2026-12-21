@@ -23,15 +23,19 @@ export function Included() {
             {rates.map(({ day, price }) => (
               <div key={day}>
                 <dt className="text-[clamp(1rem,3.2cqi,2rem)]">{day} <span className="text-[.82em]">2時間</span></dt>
-                <dd className="mt-2 text-[12cqi] leading-none tracking-[-0.065em] tabular-nums">
-                  {price}<span className="ml-[.1em] text-[.42em]">円</span>
+                <dd className="mt-2 text-[11cqi] leading-none tracking-[-0.065em] tabular-nums">
+                  {price}<span className="ml-[.1em] text-[.42em]">円〜</span>
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-7 flex -rotate-1 items-center justify-center gap-[4cqi] bg-surprise py-[2cqi] font-heading text-[5.2cqi] leading-none font-black tracking-tight sm:mt-10">
+          <p className="mt-5 text-sm font-medium leading-relaxed sm:text-base">
+            <span className="inline-block">上記は17時前に開始する場合の料金です。</span>
+            <strong className="inline-block">17時以降の開始はどちらも＋2,000円。</strong>
+          </p>
+          <p className="mt-7 flex -rotate-1 items-center justify-center gap-[2cqi] bg-surprise py-[2cqi] font-heading text-[4.9cqi] leading-none font-black tracking-tight sm:mt-10">
             <Sparkle className="size-[.85em] fill-current" aria-hidden="true" />
-            <span>初回は<strong className="mx-[.06em] text-[1.65em] tracking-[-0.055em]">2,000</strong>円OFF</span>
+            <span>初回LINEクーポンで<strong className="mx-[.06em] text-[1.65em] tracking-[-0.055em]">2,000</strong>円OFF</span>
             <Sparkle className="size-[.85em] fill-current" aria-hidden="true" />
           </p>
           <p className="mt-6 text-sm font-bold sm:mt-9 sm:text-lg">
