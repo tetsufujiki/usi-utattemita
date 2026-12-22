@@ -30,12 +30,24 @@
 }
 
 .record {
+  --grooves: none;
   pointer-events: none;
   position: absolute;
   left: .045em;
   bottom: 0;
   z-index: 1;
   width: .81em;
+}
+
+/* Draw the grooves at the largest bounce size, with soft edges between rings. */
+.record::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  transform: scale(.25);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle closest-side,
+    transparent 0 5.2%, #ffffff30 6.25% 6.85%, transparent 7.9%);
 }
 
 @media (forced-colors: active) {
