@@ -1,5 +1,4 @@
 import { TrackHeading } from "./track-heading";
-import { CancellationAnswer } from "@/components/cancellation-answer"
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
@@ -8,7 +7,6 @@ const faqs = [
   { q: "ひとりでも行ける？", a: "ひとりで来る女性が、お客様の半数以上です。付き添いの方と来ても大丈夫です。" },
   { q: "何時間予約すればいい？", a: "1曲なら2時間がおすすめです。何曲か録りたい方や、じっくり歌いたい方は長めの枠をどうぞ。" },
   { q: "動画も撮れる？", a: "スマホでも、スタジオのミラーレスカメラでも撮れます。スマホスタンドと照明もあります。" },
-  { q: "予約の変更・キャンセルはできますか？", a: <CancellationAnswer /> },
 ];
 
 export function Faq() {
