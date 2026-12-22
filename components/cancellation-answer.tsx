@@ -7,11 +7,11 @@ export function CancellationAnswer() {
         <tr><th scope="col" style={{...cell,width:"36%",textAlign:"left"}}>手続き</th><th scope="col" style={{...cell,textAlign:"left"}}>受付期限</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row" style={{...cell,textAlign:"left",fontWeight:500}}>予約変更</th><td style={{...cell,fontWeight:600}}>ご利用日の2日前まで</td></tr>
+        <tr><th scope="row" style={{...cell,textAlign:"left",fontWeight:500}}>予約変更</th><td style={{...cell,fontWeight:600}}>ご利用日の前日23:59まで</td></tr>
         <tr><th scope="row" style={{...cell,textAlign:"left",fontWeight:500}}>キャンセル</th><td style={{...cell,fontWeight:600}}>ご予約開始時刻の直前まで</td></tr>
       </tbody>
     </table>
-    <p style={{fontSize:"0.9375rem",lineHeight:1.8,textWrap:"pretty"}}>前日・当日のキャンセルにより、次回のご予約から事前のお支払いをお願いする場合があります。</p>
+    <p style={{fontSize:"0.9375rem",lineHeight:1.8,textWrap:"pretty"}}>確定したご予約の前日変更が直近12か月で2回、または前日・当日・無断キャンセルが1回あると、次回は事前のお支払いが必要です。事前払いでのご利用完了後は、原則として当日払いに戻ります。</p>
     <a href="https://reserve.united-studio.com/cancellation-policy" style={{display:"inline-block",paddingBlock:"14px 4px",fontWeight:600,textDecoration:"underline",textUnderlineOffset:"4px"}}>キャンセルポリシーを見る</a>
   </div>
 }
