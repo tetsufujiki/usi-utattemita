@@ -5,7 +5,7 @@
   border-radius: 50%;
   background:
     radial-gradient(circle closest-side, transparent 93%, var(--foreground) 94%),
-    repeating-radial-gradient(circle closest-side, transparent 0 6.2%, #ffffff30 6.2% 7.9%),
+    var(--grooves, repeating-radial-gradient(circle closest-side, transparent 0 6.2%, #ffffff30 6.2% 7.9%)),
     conic-gradient(from 45deg, var(--foreground), #505062 15%, var(--foreground) 25% 50%, #505062 65%, var(--foreground) 75%);
 }
 
