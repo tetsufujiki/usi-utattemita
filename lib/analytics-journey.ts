@@ -63,7 +63,7 @@ export function journeyScript(host: string, site: string, production: boolean): 
         var to=new URL(a.href,w.location.href);
         if(to.hostname!=='reserve.united-studio.com'||to.protocol!=='https:'||!/^\/(?:book|auth\/(?:login|sign-up))?\/?$/.test(to.pathname))return;
         var pos=a.getAttribute('data-booking-position');
-        if(['hero','header','content','footer','sticky'].indexOf(pos)<0)pos=a.closest('header')?'header':a.closest('footer')?'footer':'content';
+        if(['hero','header','content','price_2h_calendar','footer','sticky'].indexOf(pos)<0)pos=a.closest('header')?'header':a.closest('footer')?'footer':'content';
         var page=w.location.pathname;
         if(!/^\/(?:[a-z-]+\/)*[a-z-]*$/.test(page))page='/other';
         var key=page+':'+pos+':'+to.pathname,now=Date.now();

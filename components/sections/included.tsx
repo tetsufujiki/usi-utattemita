@@ -5,7 +5,7 @@ const rates = [
   { day: "平日", price: "14,000" },
   { day: "土日祝", price: "18,000" },
 ];
-const RESERVE_URL = "https://reserve.united-studio.com";
+const TWO_HOUR_CALENDAR_URL = "https://reserve.united-studio.com/book?plan=9d4360eb-70d2-490c-82ec-970da927c1e3";
 
 export function Included() {
   return (
@@ -42,9 +42,9 @@ export function Included() {
             <span className="block sm:inline">エンジニア付き</span>
             <span className="sm:ml-4 sm:border-l-2 sm:border-foreground sm:pl-4">録音・ミックス・マスタリング込み</span>
           </p>
-          <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="press-key mx-auto mt-6 max-w-sm bg-primary px-2 py-4 font-heading text-base font-black sm:text-lg">
+          <a href={TWO_HOUR_CALENDAR_URL} data-booking-position="price_2h_calendar" target="_blank" rel="noopener noreferrer" className="press-key mx-auto mt-6 max-w-sm bg-primary px-2 py-4 font-heading text-base font-black sm:text-lg">
             <CalendarDays className="size-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-            空き状況・料金を見る
+            2時間の空き状況を見る
           </a>
           <p className="mt-4 text-sm font-medium text-muted-foreground">空き状況を見るだけでも大丈夫です。</p>
         </div>
