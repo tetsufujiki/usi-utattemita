@@ -18,6 +18,10 @@
     "directory": "./out",
     "binding": "ASSETS",
     "run_worker_first": [
+      "/",
+      "/index.txt",
+      "/__next.*",
+      "/__uta-feb*",
       "/index.html",
       "/index",
       "/404",

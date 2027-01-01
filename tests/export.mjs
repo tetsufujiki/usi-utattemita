@@ -15,6 +15,16 @@ for(const f of paths) {
   assert.equal(createHash("sha256").update(readFileSync("out/"+f)).digest("hex"), hashes[f]);
 }
 const html=readFileSync("out/index.html","utf8");
+if (stage === "production") {
+  for (const name of paths.filter(p => /^(index\.html|index\.txt|__next\.[^/]+\.txt)$/.test(p))) {
+    const next = readFileSync("out/__uta-feb/" + name, "utf8");
+    if (name === "index.html" || name === "index.txt" || name.includes("__PAGE__") || name.includes("_full")) {
+      assert.ok(next.includes("12,000") && next.includes("15:30") && next.includes("初回LINEクーポン"));
+      assert.ok(next.includes("price_2h_calendar") && next.includes("568repew"));
+    }
+    assert.doesNotMatch(next, /17時前|どちらも＋2,000円|1月31日ご利用分/);
+  }
+}
 const root="https://utattemita.united-studio.com/";
 assert.ok(html.includes('rel="canonical" href="'+root+'"'));
 assert.ok(html.includes('property="og:image" content="'+root+'og-image.jpg"'));

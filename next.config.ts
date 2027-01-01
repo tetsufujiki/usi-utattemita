@@ -14,6 +14,7 @@ if (exporting) {
 }
 const nextConfig: NextConfig = exporting ? {
   output: "export",
+  generateBuildId: async () => process.env.USI_STATIC_BUILD_ID ?? null,
   env: { USI_IMAGE_REV: digest.digest("hex").slice(0, 16) },
   images: { loader: "custom", loaderFile: "./static-loader.ts",
     deviceSizes: [384, 640, 828, 1280, 1920], imageSizes: [] },

@@ -12,6 +12,8 @@
 5. production と validation を同じSHAから独立生成。前者だけに既存GAタグを含む。後者の配信物をそのまま昇格しない。正式ホスト＋HTTPS＋既存機密URL・テストCookie除外を維持。GTM/Adsを新設しない。予約リンクのbooking_link_click、位置、計測先、1秒内抑制を守る。疑似テストのみ。
 
 ## 検証と公開を混同しない
+
+料金切替：2027-02-01 00:00 JST。1月の予告なし。production の build:static は2月版を先に作り、切替前だけ同じビルドIDで現行版も作る。out/__uta-feb/ は内部専用で、直接アクセスは404。WorkerがトップとNextの遷移データをリクエスト時刻で選ぶため、事前に両版を含むWorkerを公開すれば当日の作業は不要。公開後は / と /index.txt の料金、内部パスの404を確認する。切替後は旧料金だけの版に戻さない。比較は USI_STAGE=preview USI_PRICE_PREVIEW=current または new でそれぞれ静的ビルド。本番ではプレビュー指定不可。
 - wrangler.validation.jsonc は検証専用。全経路Worker先行、認証は毎回暗号乱数32バイトの小文字hexをBearerにし、WorkerにSHA256 hexのDIGESTと30分以内のEXPIRES（Unix ms）、REVISIONだけ渡す。生値をコマンド・URL・ログ・Gitに置かない。設定なし・失効時は拒否。専用ホスト以外へヘッダー転送禁止。preview_urls無効、noindex、private no-store、外部計測遮断。未認証のHTML/JS/画像/sitemapをGET/HEADで試験。robotsは事業者の自動応答に注意。
 - 本番は別プロジェクト・別権限、通常は静的優先。検証用gateやnoindex、検証CSPを流用しない。/index.htmlは現在404のため専用の例外規則で保つ。404ページ・日本語・末尾スラッシュ・クエリ・旧リンクを実機比較。HTMLは再検証、ハッシュ付き資産だけ長期キャッシュ。HSTSとHTTPS、既存の正規URL、robots、サイトマップ、OG、構造化データ、予約誘導を維持。正式設定の作成・経路変更は別承認。
 - 承認したSHA・配信物ハッシュ・変更対象ホスト・直前版・旧DNS値・TTL・証明書・観測担当を記録。公開はサイト単位で直列、同一対象に二重発行しない。検証後に公開承認を得て対象 Worker の指定版だけを配信。公開直後と15分・24時間後にHTTPS、画像、リンク、SEO、5xx、計測設定を確認。広告イベントや予約は作らない。

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:static": "USI_STATIC=1 next build && node prepare-static.cjs",
+    "build:static": "node delivery/build.mjs",
     "test:tracking": "node --experimental-strip-types --test tests/tracking.mjs",
     "start": "next start",
     "lint": "eslint",
