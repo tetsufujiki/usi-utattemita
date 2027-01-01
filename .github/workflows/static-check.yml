@@ -35,6 +35,7 @@ jobs:
           pnpm lint
           pnpm typecheck
           pnpm test:tracking
+          node --test tests/price-display.mjs
       - if: matrix.task != 'quality'
         env:
           USI_STAGE: ${{ matrix.task }}
